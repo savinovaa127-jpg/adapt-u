@@ -8,12 +8,11 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "GEMINI_API_KEY is not configured on Vercel" });
   }
 
-  const requestedModel = (req.body && req.body.model) || "gemini-2.5-flash";
+  const requestedModel = (req.body && req.body.model) || "gemini-3.5-flash-lite";
   const payload = req.body && req.body.payload;
 
-  // Список моделей по очереди: если первая перегружена, пробуем следующую
   const modelsToTry = Array.from(
-    new Set([requestedModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"])
+    new Set([requestedModel, "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"])
   );
 
   let lastStatus = 500;
@@ -39,12 +38,11 @@ export default async function handler(req, res) {
       lastStatus = response.status;
       lastData = data;
 
-      // Если перегрузка (503) или лимит запросов (429) — пробуем следующую модель
-      if (response.status === 503 || response.status === 429) {
+      // Если модель перегружена (503), исчерпан лимит (429) или модель недоступна (404) — пробуем следующую
+      if (response.status === 503 || response.status === 429 || response.status === 404) {
         continue;
       }
 
-      // При других ошибках (например, неверный формат запроса) сразу возвращаем ответ
       return res.status(response.status).json(data);
     }
 
