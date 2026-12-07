@@ -677,8 +677,7 @@ input[type=text],textarea,select{border-radius:10px;background:#f8fbff;border-co
 .card{background:#fff;border-color:#e7edf5;border-radius:17px;box-shadow:0 8px 22px rgba(27,55,91,.055)}
 .card.flat{background:#f1f6ff}
 .study-view{gap:22px}
-.study-banner{position:relative;isolation:isolate;min-height:420px;overflow:hidden;display:flex;align-items:flex-end;border-radius:0 0 20px 20px;background-image:linear-gradient(90deg,rgba(10,20,35,.78) 0%,rgba(10,20,35,.48) 54%,rgba(10,20,35,.16) 100%),url('https://naceks.kz/wp-content/uploads/whatsapp-image-2026-01-27-at-14.20.09.jpeg');background-position:center 48%;background-size:cover;color:#fff;padding:54px clamp(26px,5vw,64px);box-shadow:0 12px 28px rgba(27,55,91,.12)}
-.study-banner-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,18,32,.38),transparent 72%)}
+.study-banner{position:relative;isolation:isolate;min-height:420px;overflow:hidden;display:flex;align-items:flex-end;border-radius:0 0 20px 20px;background-image:linear-gradient(90deg,rgba(10,20,35,.78) 0%,rgba(10,20,35,.48) 54%,rgba(10,20,35,.16) 100%),url('./banner.jpeg');background-position:center 48%;background-size:cover;color:#fff;padding:54px clamp(26px,5vw,64px);box-shadow:0 12px 28px rgba(27,55,91,.12)}.study-banner-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,18,32,.38),transparent 72%)}
 .study-banner-content{max-width:700px;display:grid;gap:13px}
 .study-kicker{font-size:.75rem;font-weight:750;letter-spacing:.12em;color:#dce9ff}
 .study-banner h2{font-size:clamp(2rem,4vw,3.15rem);line-height:1.08;letter-spacing:-.035em;color:#fff}
