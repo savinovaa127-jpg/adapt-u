@@ -197,11 +197,7 @@
   };
 
   function ensureKey() {
-    if (!GEMINI_API_KEY || GEMINI_API_KEY.indexOf("ВСТАВЬ_СЮДА") === 0) {
-      throw new Error(
-        "Впиши свой API-ключ Gemini в переменную GEMINI_API_KEY в файле app.js.",
-      );
-    }
+  
   }
 
   async function geminiGenerate(systemInstruction, contents, jsonMode, signal) {
