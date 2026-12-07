@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  var GEMINI_API_KEY = "AQ.Ab8RN6L6ucFSIdCeckFzJ_rX1P4o_PPjqw6qjD4uE69PpddJ1Q";
   var GEMINI_MODEL = "gemini-3.5-flash-lite";
   var GEMINI_URL =
     "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL;
@@ -215,15 +214,15 @@
         responseMimeType: jsonMode ? "application/json" : "text/plain",
       },
     };
-    var res = await fetch(
-      GEMINI_URL + ":generateContent?key=" + encodeURIComponent(GEMINI_API_KEY),
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-        signal: signal,
-      },
-    );
+    var res = await fetch("/api/gemini", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: GEMINI_MODEL,
+        payload: body,
+      }),
+      signal: signal,
+    });
     var data = null;
     try {
       data = await res.json();
@@ -231,6 +230,7 @@
     if (!res.ok) {
       var msg =
         (data && data.error && data.error.message) ||
+        (data && data.error) ||
         "Ошибка Gemini (" + res.status + ")";
       throw new Error(msg);
     }
