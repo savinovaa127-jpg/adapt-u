@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var GEMINI_API_KEY = "AQ.Ab8RN6L_LjN0H7y2YFoBj6tUJglcqM7IPbPXZf_n4vWT6HeM9g";
+  var GEMINI_API_KEY = "AQ.Ab8RN6L6ucFSIdCeckFzJ_rX1P4o_PPjqw6qjD4uE69PpddJ1Q";
   var GEMINI_MODEL = "gemini-3.5-flash-lite";
   var GEMINI_URL =
     "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL;
